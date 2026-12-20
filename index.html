@@ -1,0 +1,467 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year 2027 - My Best Friends</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    font-family: Georgia, serif;
+    color: white;
+    background:
+        radial-gradient(circle at top, #35105c, transparent 55%),
+        linear-gradient(135deg, #05020b, #160522, #08020f);
+}
+
+#fireworks {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(white 1px, transparent 1px),
+      radial-gradient(#d8aaff 1px, transparent 1px);
+    background-size: 75px 75px, 110px 110px;
+    background-position: 0 0, 35px 45px;
+    opacity: .3;
+}
+
+.container {
+    height: 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+    padding: 15px;
+}
+
+.slide {
+    display: none;
+    width: 100%;
+    max-width: 850px;
+    text-align: center;
+    animation: appear .7s ease;
+}
+
+.slide.active {
+    display: block;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateX(35px) scale(.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+}
+
+.small-title {
+    color: #e6c5ff;
+    letter-spacing: 5px;
+    font-size: clamp(12px, 2vw, 17px);
+    margin-bottom: 18px;
+}
+
+h1 {
+    font-size: clamp(35px, 8vw, 76px);
+    line-height: 1.15;
+    background: linear-gradient(
+        90deg, #fff1b5, #d9a52e, #fff5cf, #b77a13
+    );
+    -webkit-background-clip: text;
+    color: transparent;
+    text-shadow: 0 5px 20px #d99c3c55;
+    filter: drop-shadow(0 4px 2px #7c4b0b);
+    margin-bottom: 20px;
+}
+
+h2 {
+    color: #f5d88c;
+    font-size: clamp(25px, 5vw, 42px);
+    margin-bottom: 20px;
+}
+
+.message {
+    color: #eee1fa;
+    font-size: clamp(15px, 2.5vw, 21px);
+    line-height: 1.8;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.gold-line {
+    width: 100px;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #f2c45d, transparent);
+    margin: 22px auto;
+}
+
+.emoji {
+    font-size: clamp(35px, 7vw, 60px);
+    margin-bottom: 15px;
+}
+
+.year {
+    font-size: clamp(55px, 12vw, 110px);
+    color: #f4ce6b;
+    text-shadow: 0 0 25px #e8ad37;
+    font-weight: bold;
+}
+
+.letter {
+    border: 1px solid #a77bce;
+    background: #ffffff0b;
+    border-radius: 20px;
+    padding: clamp(16px, 4vw, 30px);
+    box-shadow: 0 0 30px #9c4bce22;
+    max-width: 680px;
+    margin: auto;
+}
+
+.letter p {
+    font-size: clamp(14px, 2.2vw, 19px);
+    color: #f0e4fa;
+    line-height: 1.7;
+}
+
+.dua {
+    color: #f7d98d;
+    font-size: clamp(16px, 3vw, 23px);
+    line-height: 1.9;
+    max-width: 700px;
+    margin: auto;
+}
+
+.controls {
+    position: fixed;
+    bottom: 20px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    z-index: 5;
+}
+
+button {
+    border: 1px solid #e4bd62;
+    background: linear-gradient(135deg, #4b176d, #170525);
+    color: #ffe6a3;
+    padding: 11px 25px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 15px;
+    box-shadow: 0 0 15px #a34bd955;
+    transition: .3s;
+}
+
+button:hover {
+    background: linear-gradient(135deg, #8a42b5, #34104f);
+    transform: scale(1.07);
+}
+
+button:disabled {
+    opacity: .35;
+    cursor: not-allowed;
+    transform: none;
+}
+
+#counter {
+    color: #e5c7ff;
+    font-size: 14px;
+    min-width: 48px;
+}
+
+.dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 25px;
+}
+
+.dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #74518c;
+    transition: .3s;
+}
+
+.dot.active {
+    background: #f4cd68;
+    box-shadow: 0 0 12px #f4cd68;
+    transform: scale(1.35);
+}
+
+.footer {
+    color: #bda3d1;
+    font-size: 12px;
+    margin-top: 20px;
+    letter-spacing: 2px;
+}
+
+@media(max-height: 620px) {
+    .small-title { margin-bottom: 8px; }
+    h1 { margin-bottom: 8px; }
+    h2 { margin-bottom: 10px; }
+    .gold-line { margin: 12px auto; }
+    .emoji { margin-bottom: 5px; }
+    .footer { margin-top: 8px; }
+    .dots { margin-top: 12px; }
+    .controls { bottom: 9px; }
+    button { padding: 8px 19px; }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+<div class="stars"></div>
+
+<div class="container">
+
+    <!-- SLIDE 1 -->
+    <section class="slide active">
+        <div class="small-title">A LITTLE SURPRISE FOR YOU</div>
+        <div class="emoji">🎆✨💜</div>
+        <h1>Happy New Year</h1>
+        <div class="year">2027</div>
+        <div class="gold-line"></div>
+        <h2>My Best Friends</h2>
+        <p class="message">
+            A new year, new memories, and the same beautiful friendship.
+            This little surprise is specially for you!
+        </p>
+    </section>
+
+    <!-- SLIDE 2 -->
+    <section class="slide">
+        <div class="small-title">OUR BEAUTIFUL FRIENDSHIP</div>
+        <div class="emoji">👑💜🫂</div>
+        <h2>Friends Like You Are Rare</h2>
+        <div class="gold-line"></div>
+        <p class="message">
+            Some people make ordinary days special.
+            You are those people in my life.
+            Thank you for every smile, every memory,
+            and every beautiful moment.
+            <br><br>
+            May our friendship always stay strong!
+        </p>
+    </section>
+
+    <!-- SLIDE 3 -->
+    <section class="slide">
+        <div class="small-title">A SPECIAL LETTER</div>
+        <div class="emoji">💌</div>
+        <div class="letter">
+            <h2>Dear Best Friends</h2>
+            <p>
+                I may not always say it, but you all mean so much to me.
+                Life becomes more beautiful when friends like you are part
+                of it. I hope this new year brings us more laughter,
+                unforgettable memories, and countless reasons to smile.
+                <br><br>
+                No matter how far life takes us, you will always have
+                a special place in my heart.
+                <br><br>
+                With lots of love! 💜
+            </p>
+        </div>
+    </section>
+
+    <!-- SLIDE 4 -->
+    <section class="slide">
+        <div class="small-title">A HEARTFELT PRAYER</div>
+        <div class="emoji">🤲✨</div>
+        <h2>A Special Dua For You</h2>
+        <div class="gold-line"></div>
+        <p class="dua">
+            May Allah fill your lives with happiness,
+            protect you from every difficulty,
+            bless you with good health and success,
+            and grant you everything your hearts wish for.
+            <br><br>
+            May every new day bring peace, hope,
+            and countless blessings.
+            <br><br>
+            Ameen! 💜
+        </p>
+    </section>
+
+    <!-- SLIDE 5 -->
+    <section class="slide">
+        <div class="small-title">HERE COMES YOUR SURPRISE</div>
+        <div class="emoji">🎇🎉🥳</div>
+        <h1>Cheers To 2027!</h1>
+        <h2>My Best Friends Forever</h2>
+        <div class="gold-line"></div>
+        <p class="message">
+            May this year be full of beautiful beginnings,
+            endless happiness, and unforgettable memories.
+            <br><br>
+            Thank you for being part of my life!
+        </p>
+        <div class="footer">MADE WITH LOVE FOR MY BEST FRIENDS 💜</div>
+    </section>
+
+    <div class="dots" id="dots">
+        <span class="dot active"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+    </div>
+
+</div>
+
+<div class="controls">
+    <button id="prev" onclick="changeSlide(-1)" disabled>❮ Previous</button>
+    <span id="counter">1 / 5</span>
+    <button id="next" onclick="changeSlide(1)">Next ❯</button>
+</div>
+
+<script>
+let currentSlide = 0;
+const slides = document.querySelectorAll(".slide");
+const dots = document.querySelectorAll(".dot");
+const counter = document.getElementById("counter");
+const prev = document.getElementById("prev");
+const next = document.getElementById("next");
+
+function showSlide(index) {
+    slides.forEach(slide => slide.classList.remove("active"));
+    dots.forEach(dot => dot.classList.remove("active"));
+
+    slides[index].classList.add("active");
+    dots[index].classList.add("active");
+
+    counter.textContent = (index + 1) + " / " + slides.length;
+    prev.disabled = index === 0;
+
+    if (index === slides.length - 1) {
+        next.textContent = "Celebrate 🎆";
+        startBigCelebration();
+    } else {
+        next.textContent = "Next ❯";
+    }
+}
+
+function changeSlide(direction) {
+    if (currentSlide === slides.length - 1 && direction === 1) {
+        startBigCelebration();
+        return;
+    }
+
+    currentSlide += direction;
+    currentSlide = Math.max(0, Math.min(currentSlide, slides.length - 1));
+    showSlide(currentSlide);
+}
+
+document.addEventListener("keydown", function(e) {
+    if (e.key === "ArrowRight" && currentSlide < slides.length - 1) {
+        changeSlide(1);
+    }
+    if (e.key === "ArrowLeft" && currentSlide > 0) {
+        changeSlide(-1);
+    }
+});
+
+// FIREWORKS
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+
+let particles = [];
+let rockets = [];
+
+function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+resizeCanvas();
+window.addEventListener("resize", resizeCanvas);
+
+function launchFirework() {
+    const x = Math.random() * canvas.width;
+    const y = Math.random() * canvas.height * 0.55 + 30;
+    const colors = ["#ffd76a", "#c77dff", "#ffffff", "#ff9ce6"];
+
+    for (let i = 0; i < 65; i++) {
+        const angle = Math.PI * 2 * i / 65;
+        const speed = Math.random() * 3 + 1;
+
+        particles.push({
+            x: x,
+            y: y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            life: 80,
+            color: colors[Math.floor(Math.random() * colors.length)]
+        });
+    }
+}
+
+function startBigCelebration() {
+    for (let i = 0; i < 8; i++) {
+        setTimeout(launchFirework, i * 220);
+    }
+}
+
+setInterval(() => {
+    if (Math.random() > 0.35) launchFirework();
+}, 1100);
+
+function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    particles.forEach((p, index) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.025;
+        p.life--;
+
+        ctx.globalAlpha = Math.max(0, p.life / 80);
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (p.life <= 0) particles.splice(index, 1);
+    });
+
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(animate);
+}
+
+animate();
+</script>
+
+</body>
+</html>
